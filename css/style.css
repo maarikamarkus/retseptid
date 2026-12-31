@@ -32,6 +32,27 @@ p {
   @apply w-4 h-4 inline mr-2 mb-1;
 }
 
+.switch {
+  @apply inline-flex items-center py-2 font-light;
+}
+
+.switch-track {
+  @apply relative w-10 h-6 mr-2 rounded-full bg-slate-400 transition-colors;
+}
+
+.switch-track::after {
+  content: '';
+  @apply absolute top-1 left-1 w-4 h-4 rounded-full bg-white transition-transform;
+}
+
+.switch[aria-checked='true'] .switch-track {
+  @apply bg-[#1687A7];
+}
+
+.switch[aria-checked='true'] .switch-track::after {
+  @apply translate-x-4;
+}
+
 @layer base {
   body,
   html {
